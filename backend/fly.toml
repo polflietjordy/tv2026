@@ -1,0 +1,17 @@
+# Fly.io deploys the IPTV proxy in Amsterdam so it reaches EU-geolocked
+# stream endpoints. Update primary_region to move it closer to the viewer.
+app = "iptv-proxy"
+primary_region = "ams"
+
+[build]
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
